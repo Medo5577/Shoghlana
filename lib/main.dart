@@ -7,9 +7,8 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await Supabase.initialize(
-    url: '
-https://ivntxnuncbzfzysekqmm.supabase.co', // ← ضع رابط مشروعك
-    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml2bnR4bnVuY2J6Znp5c2VrcW1tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njg2MzM2OTYsImV4cCI6MjA4NDIwOTY5Nn0.CkKbor2ilrUlHD-q_deLRym96amwhPXKW9iA30aHkW4', // ← ضع مفتاح anon
+    url: 'https://ivntxnuncbzfzysekqmm.supabase.co',
+    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml2bnR4bnVuY2J6Znp5c2VrcW1tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njg2MzM2OTYsImV4cCI6MjA4NDIwOTY5Nn0.CkKbor2ilrUlHD-q_deLRym96amwhPXKW9iA30aHkW4',
   );
 
   runApp(const ShoghlanaApp());
@@ -255,7 +254,6 @@ class OrderModel {
 
 // ==================== خدمات قاعدة البيانات ====================
 class DatabaseService {
-  // Profile
   Future<UserProfile?> getProfile(String userId) async {
     try {
       final response =
@@ -270,13 +268,11 @@ class DatabaseService {
     await supabase.from('profiles').update(data).eq('id', id);
   }
 
-  // Categories
   Future<List<Category>> getCategories() async {
     final response = await supabase.from('categories').select().order('id');
     return (response as List).map((e) => Category.fromJson(e)).toList();
   }
 
-  // Services
   Future<List<ServiceModel>> getServices({int limit = 10}) async {
     final response = await supabase
         .from('services')
@@ -330,7 +326,6 @@ class DatabaseService {
     return serviceId;
   }
 
-  // Projects
   Future<List<Project>> getProjects({String? filter, int limit = 20}) async {
     var query = supabase
         .from('projects')
@@ -364,7 +359,6 @@ class DatabaseService {
     });
   }
 
-  // Orders
   Future<List<OrderModel>> getUserOrders(String userId,
       {required bool asSeller}) async {
     final field = asSeller ? 'seller_id' : 'buyer_id';
@@ -507,7 +501,7 @@ class _LoginScreenState extends State<LoginScreen> {
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF00BFA5).withOpacity(0.1),
+                  color: const Color(0xFF00BFA5).withAlpha(25),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
@@ -548,7 +542,8 @@ class _LoginScreenState extends State<LoginScreen> {
                   labelText: "كلمة المرور",
                   prefixIcon: const Icon(Icons.lock_outline),
                   suffixIcon: IconButton(
-                    icon: Icon(_obscure ? Icons.visibility : Icons.visibility_off),
+                    icon:
+                        Icon(_obscure ? Icons.visibility : Icons.visibility_off),
                     onPressed: () => setState(() => _obscure = !_obscure),
                   ),
                   border: OutlineInputBorder(
@@ -763,7 +758,7 @@ class _MainNavigationState extends State<MainNavigation> {
           color: Colors.white,
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.05),
+              color: Colors.black.withAlpha(13),
               blurRadius: 20,
               offset: const Offset(0, -5),
             ),
@@ -950,7 +945,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.2),
+        color: Colors.white.withAlpha(51),
         shape: BoxShape.circle,
       ),
       child: Icon(icon, color: Colors.white, size: 22),
@@ -1037,7 +1032,8 @@ class _HomeScreenState extends State<HomeScreen> {
       return Container(
         height: 150,
         alignment: Alignment.center,
-        child: const Text("لا توجد خدمات", style: TextStyle(color: Colors.grey)),
+        child:
+            const Text("لا توجد خدمات", style: TextStyle(color: Colors.grey)),
       );
     }
 
@@ -1058,7 +1054,7 @@ class _HomeScreenState extends State<HomeScreen> {
               borderRadius: BorderRadius.circular(12),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
+                  color: Colors.black.withAlpha(13),
                   blurRadius: 10,
                 ),
               ],
@@ -1137,7 +1133,8 @@ class _HomeScreenState extends State<HomeScreen> {
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        itemCount: _categories.isEmpty ? defaultCategories.length : _categories.length,
+        itemCount:
+            _categories.isEmpty ? defaultCategories.length : _categories.length,
         itemBuilder: (context, i) {
           final name = _categories.isEmpty
               ? defaultCategories[i]['name'] as String
@@ -1162,7 +1159,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [Colors.transparent, Colors.black.withOpacity(0.7)],
+                  colors: [Colors.transparent, Colors.black.withAlpha(179)],
                 ),
               ),
               alignment: Alignment.bottomCenter,
@@ -1197,7 +1194,7 @@ class _HomeScreenState extends State<HomeScreen> {
               borderRadius: BorderRadius.circular(12),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
+                  color: Colors.black.withAlpha(13),
                   blurRadius: 10,
                 ),
               ],
@@ -1210,7 +1207,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     borderRadius:
                         const BorderRadius.vertical(top: Radius.circular(12)),
                     image: DecorationImage(
-                      image: NetworkImage('https://picsum.photos/seed/bg$i/300'),
+                      image:
+                          NetworkImage('https://picsum.photos/seed/bg$i/300'),
                       fit: BoxFit.cover,
                     ),
                   ),
@@ -1233,7 +1231,13 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Column(
                     children: [
                       Text(
-                        ['أحمد محمد', 'سارة علي', 'محمد خالد', 'نور أحمد', 'علي حسن'][i],
+                        [
+                          'أحمد محمد',
+                          'سارة علي',
+                          'محمد خالد',
+                          'نور أحمد',
+                          'علي حسن'
+                        ][i],
                         style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
                       const Text(
@@ -1331,7 +1335,7 @@ class _MyTasksScreenState extends State<MyTasksScreen> {
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.2),
+              color: Colors.white.withAlpha(51),
               shape: BoxShape.circle,
             ),
             child: const Icon(Icons.refresh, color: Colors.white),
@@ -1357,7 +1361,9 @@ class _MyTasksScreenState extends State<MyTasksScreen> {
               child: Container(
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 decoration: BoxDecoration(
-                  color: _showTasks ? const Color(0xFF00BFA5) : Colors.transparent,
+                  color: _showTasks
+                      ? const Color(0xFF00BFA5)
+                      : Colors.transparent,
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text(
@@ -1377,7 +1383,9 @@ class _MyTasksScreenState extends State<MyTasksScreen> {
               child: Container(
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 decoration: BoxDecoration(
-                  color: !_showTasks ? const Color(0xFF00BFA5) : Colors.transparent,
+                  color: !_showTasks
+                      ? const Color(0xFF00BFA5)
+                      : Colors.transparent,
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text(
@@ -1397,7 +1405,6 @@ class _MyTasksScreenState extends State<MyTasksScreen> {
   }
 
   Widget _buildTasksList() {
-    // بيانات تجريبية للعرض
     final demoOrders = [
       {
         'name': 'أحمد المصري',
@@ -1459,7 +1466,7 @@ class _MyTasksScreenState extends State<MyTasksScreen> {
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10),
+          BoxShadow(color: Colors.black.withAlpha(13), blurRadius: 10),
         ],
       ),
       child: Column(
@@ -1468,9 +1475,10 @@ class _MyTasksScreenState extends State<MyTasksScreen> {
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  color: statusColor.withOpacity(0.1),
+                  color: statusColor.withAlpha(25),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
@@ -1632,7 +1640,6 @@ class _AddServiceScreenState extends State<AddServiceScreen> {
   int? _selectedCategory;
   List<Category> _categories = [];
 
-  // باقات الخدمة
   final Map<String, Map<String, dynamic>> _packages = {
     'basic': {'desc': '', 'price': '', 'days': ''},
     'medium': {'desc': '', 'price': '', 'days': ''},
@@ -1692,7 +1699,6 @@ class _AddServiceScreenState extends State<AddServiceScreen> {
             backgroundColor: Colors.green,
           ),
         );
-        // إعادة تعيين الحقول
         _titleController.clear();
         _descController.clear();
         setState(() {
@@ -1733,19 +1739,14 @@ class _AddServiceScreenState extends State<AddServiceScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // رفع صورة
             _buildUploadSection(),
             const SizedBox(height: 20),
-
-            // عنوان الخدمة
             _buildInputField(
               label: "عنوان الخدمة",
               hint: "مثال: تصميم شعار احترافي للشركات",
               controller: _titleController,
             ),
             const SizedBox(height: 16),
-
-            // تفاصيل الخدمة
             _buildInputField(
               label: "تفاصيل الخدمة",
               hint: "صف خدمتك بدقة واذكر ما ستقدمه للعميل...",
@@ -1753,40 +1754,26 @@ class _AddServiceScreenState extends State<AddServiceScreen> {
               maxLines: 4,
             ),
             const SizedBox(height: 16),
-
-            // التصنيف
             _buildCategorySelector(),
             const SizedBox(height: 16),
-
-            // الكلمات الدلالية
             _buildTagsSection(),
             const SizedBox(height: 16),
-
-            // الخدمة متوفرة عن بعد
             _buildSwitchOption(
               "الخدمة متوفرة عن بعد",
               _isRemote,
               (val) => setState(() => _isRemote = val),
             ),
             const SizedBox(height: 16),
-
-            // طرق الدفع
             _buildPaymentMethods(),
             const SizedBox(height: 16),
-
-            // شروط خاصة
             _buildSwitchOption(
               "لديك شروط خاصة",
               _hasSpecialConditions,
               (val) => setState(() => _hasSpecialConditions = val),
             ),
             const SizedBox(height: 20),
-
-            // الباقات
             _buildPackagesSection(),
             const SizedBox(height: 30),
-
-            // زر النشر
             SizedBox(
               width: double.infinity,
               height: 55,
@@ -1842,7 +1829,7 @@ class _AddServiceScreenState extends State<AddServiceScreen> {
           Icon(
             Icons.cloud_upload_outlined,
             size: 50,
-            color: const Color(0xFF00BFA5).withOpacity(0.7),
+            color: const Color(0xFF00BFA5).withAlpha(179),
           ),
           const SizedBox(height: 8),
           const Text(
@@ -1969,7 +1956,8 @@ class _AddServiceScreenState extends State<AddServiceScreen> {
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFF00BFA5),
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),
@@ -1991,7 +1979,7 @@ class _AddServiceScreenState extends State<AddServiceScreen> {
                 label: Text(tag),
                 deleteIcon: const Icon(Icons.close, size: 18),
                 onDeleted: () => setState(() => _tags.remove(tag)),
-                backgroundColor: const Color(0xFF00BFA5).withOpacity(0.1),
+                backgroundColor: const Color(0xFF00BFA5).withAlpha(25),
               );
             }).toList(),
           ),
@@ -2000,7 +1988,8 @@ class _AddServiceScreenState extends State<AddServiceScreen> {
     );
   }
 
-  Widget _buildSwitchOption(String label, bool value, Function(bool) onChanged) {
+  Widget _buildSwitchOption(
+      String label, bool value, Function(bool) onChanged) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
@@ -2015,6 +2004,7 @@ class _AddServiceScreenState extends State<AddServiceScreen> {
           Switch(
             value: value,
             onChanged: onChanged,
+            activeTrackColor: const Color(0xFF00BFA5).withAlpha(128),
             activeColor: const Color(0xFF00BFA5),
           ),
         ],
@@ -2077,7 +2067,6 @@ class _AddServiceScreenState extends State<AddServiceScreen> {
           style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
         ),
         const SizedBox(height: 12),
-        // تبويبات الباقات
         Container(
           decoration: BoxDecoration(
             color: Colors.white,
@@ -2092,7 +2081,6 @@ class _AddServiceScreenState extends State<AddServiceScreen> {
           ),
         ),
         const SizedBox(height: 16),
-        // نموذج الباقة المحددة
         _buildPackageForm(),
       ],
     );
@@ -2132,7 +2120,7 @@ class _AddServiceScreenState extends State<AddServiceScreen> {
       decoration: BoxDecoration(
         color: const Color(0xFFE8F5E9),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFF00BFA5).withOpacity(0.3)),
+        border: Border.all(color: const Color(0xFF00BFA5).withAlpha(77)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -2284,7 +2272,7 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.2),
+              color: Colors.white.withAlpha(51),
               shape: BoxShape.circle,
             ),
             child: const Icon(Icons.search, color: Colors.white),
@@ -2338,7 +2326,6 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
   }
 
   Widget _buildProjectsList() {
-    // بيانات تجريبية
     final demoProjects = [
       {
         'title': 'محتاج ناس في مجال المبيعات',
@@ -2412,7 +2399,7 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10),
+          BoxShadow(color: Colors.black.withAlpha(13), blurRadius: 10),
         ],
       ),
       child: Column(
@@ -2443,12 +2430,14 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
                         ),
                         Text(
                           isRemote ? " عن بعد" : " حضوري",
-                          style: const TextStyle(color: Colors.grey, fontSize: 12),
+                          style:
+                              const TextStyle(color: Colors.grey, fontSize: 12),
                         ),
                         const SizedBox(width: 10),
                         Text(
                           date,
-                          style: const TextStyle(color: Colors.grey, fontSize: 12),
+                          style:
+                              const TextStyle(color: Colors.grey, fontSize: 12),
                         ),
                       ],
                     ),
@@ -2470,7 +2459,8 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
             spacing: 8,
             children: tags.map((tag) {
               return Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
                   color: Colors.grey.shade100,
                   borderRadius: BorderRadius.circular(12),
@@ -2648,7 +2638,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10),
+          BoxShadow(color: Colors.black.withAlpha(13), blurRadius: 10),
         ],
       ),
       child: Row(
@@ -2740,7 +2730,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       leading: Container(
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
-          color: color.withOpacity(0.1),
+          color: color.withAlpha(25),
           borderRadius: BorderRadius.circular(8),
         ),
         child: Icon(icon, color: color, size: 22),
@@ -2749,7 +2739,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
         title,
         style: TextStyle(fontWeight: FontWeight.w500, color: color),
       ),
-      trailing: Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey.shade400),
+      trailing:
+          Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey.shade400),
     );
   }
 
